@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Last Being — Daily Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">◉</div>
+          <div>
+            <h1 class="brand-title" id="ui-brand-title">The Last Being</h1>
+            <p class="brand-subtitle" id="ui-brand-subtitle">The Algorithm of Survival</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="streak-pill" id="streak-pill" title="Shared daily streak">
+            <span aria-hidden="true">🔥</span>
+            <span id="streak-count">0</span>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en" id="lang-en">EN</button>
+            <button type="button" class="lang-btn" data-lang="pt" id="lang-pt">PT</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Games">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="survive" id="tab-survive">
+          <span class="tab-label" id="ui-tab-survive">Survive Humanity</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sort" id="tab-sort">
+          <span class="tab-label" id="ui-tab-sort">Sort the Ages</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- CONCEPT 1: ONE CHOICE A DAY — SURVIVE HUMANITY -->
+      <section id="view-survive" class="game-view active" role="tabpanel" aria-labelledby="tab-survive">
+        <div class="meters-grid" id="c1-meters" aria-label="Survival Meters">
+          <div class="meter-card" data-meter="cooperation">
+            <div class="meter-top">
+              <span class="meter-name" id="ui-meter-cooperation">Cooperation</span>
+              <span class="meter-val" id="val-cooperation">50</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill meter-cooperation" id="bar-cooperation" style="width: 50%"></div>
+            </div>
+            <span class="meter-preview-dot" id="dot-cooperation" aria-hidden="true"></span>
+          </div>
+
+          <div class="meter-card" data-meter="knowledge">
+            <div class="meter-top">
+              <span class="meter-name" id="ui-meter-knowledge">Knowledge</span>
+              <span class="meter-val" id="val-knowledge">50</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill meter-knowledge" id="bar-knowledge" style="width: 50%"></div>
+            </div>
+            <span class="meter-preview-dot" id="dot-knowledge" aria-hidden="true"></span>
+          </div>
+
+          <div class="meter-card" data-meter="planet">
+            <div class="meter-top">
+              <span class="meter-name" id="ui-meter-planet">Planet</span>
+              <span class="meter-val" id="val-planet">50</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill meter-planet" id="bar-planet" style="width: 50%"></div>
+            </div>
+            <span class="meter-preview-dot" id="dot-planet" aria-hidden="true"></span>
+          </div>
+
+          <div class="meter-card" data-meter="power">
+            <div class="meter-top">
+              <span class="meter-name" id="ui-meter-power">Power</span>
+              <span class="meter-val" id="val-power">50</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill meter-power" id="bar-power" style="width: 50%"></div>
+            </div>
+            <span class="meter-preview-dot" id="dot-power" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Active Play Panel -->
+        <div id="c1-play-panel">
+          <div class="swipe-stage">
+            <div class="swipe-hint-edge swipe-hint-left" id="swipe-hint-left" aria-hidden="true">←</div>
+            <div class="swipe-hint-edge swipe-hint-right" id="swipe-hint-right" aria-hidden="true">→</div>
+
+            <article class="dilemma-card" id="dilemma-card" tabindex="0">
+              <div class="card-meta">
+                <span class="day-badge" id="c1-day-badge">DAY 1 / 45</span>
+                <span class="swipe-cue" id="ui-swipe-cue">Swipe or tap below</span>
+              </div>
+              <h2 class="chapter-title" id="c1-chapter-title">Until Dinner</h2>
+              <p class="chapter-era" id="c1-chapter-era"></p>
+              <div class="card-divider"></div>
+              <p class="dilemma-prompt" id="c1-dilemma-prompt"></p>
+              <blockquote class="standalone-quote hidden" id="c1-standalone-quote"></blockquote>
+            </article>
+          </div>
+
+          <div class="choice-buttons" id="c1-choice-buttons">
+            <button type="button" class="choice-btn choice-left" id="btn-choice-left">
+              <span class="choice-dir" id="ui-choice-left-label">← LEFT</span>
+              <span class="choice-text" id="text-choice-left"></span>
+            </button>
+            <button type="button" class="choice-btn choice-right" id="btn-choice-right">
+              <span class="choice-dir" id="ui-choice-right-label">RIGHT →</span>
+              <span class="choice-text" id="text-choice-right"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Choice / Completed Panel -->
+        <div id="c1-done-panel" class="summary-panel hidden">
+          <div class="status-badge" id="c1-done-badge"></div>
+          <h2 class="summary-title" id="c1-done-title"></h2>
+          <p class="summary-subtitle" id="c1-done-subtitle"></p>
+          <blockquote class="standalone-quote hidden" id="c1-done-quote"></blockquote>
+          <p class="final-line hidden" id="c1-final-line"></p>
+
+          <div class="countdown-box" id="c1-countdown-box">
+            <span class="countdown-label" id="ui-c1-next-label">Next chapter in</span>
+            <span class="countdown-time" id="c1-countdown">--:--:--</span>
+          </div>
+
+          <div class="share-box">
+            <pre class="share-preview" id="c1-share-preview"></pre>
+            <button type="button" class="primary-btn" id="btn-c1-share">
+              <span id="ui-c1-share-btn">Copy Share Card</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Extinction Panel -->
+        <div id="c1-extinct-panel" class="summary-panel extinct-panel hidden">
+          <div class="status-badge extinct-badge" id="ui-extinct-badge">EXTINCTION</div>
+          <h2 class="summary-title" id="c1-extinct-title"></h2>
+          <p class="summary-subtitle" id="c1-extinct-desc"></p>
+
+          <div class="share-box">
+            <pre class="share-preview" id="c1-extinct-share-preview"></pre>
+            <div class="extinct-actions">
+              <button type="button" class="primary-btn" id="btn-c1-extinct-share">
+                <span id="ui-c1-extinct-share-btn">Copy Share Card</span>
+              </button>
+              <button type="button" class="secondary-btn" id="btn-c1-new-run">
+                <span id="ui-c1-new-run">Start New Run</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCEPT 2: SORT THE AGES -->
+      <section id="view-sort" class="game-view hidden" role="tabpanel" aria-labelledby="tab-sort">
+        <div class="c2-header">
+          <div class="c2-meta-row">
+            <span class="date-badge" id="c2-date-badge">2026-12-04</span>
+            <div class="mistakes-wrap">
+              <span class="mistakes-label" id="ui-mistakes-label">Mistakes left</span>
+              <span class="mistakes-dots" id="c2-mistakes-dots" aria-live="polite"></span>
+            </div>
+          </div>
+          <p class="c2-instruction" id="ui-c2-instruction">Group 16 events into 4 eras of 4.</p>
+        </div>
+
+        <div class="solved-stack" id="c2-solved-stack"></div>
+
+        <div class="fact-grid" id="c2-fact-grid"></div>
+
+        <div class="c2-controls" id="c2-controls">
+          <button type="button" class="secondary-btn" id="btn-c2-shuffle">
+            <span id="ui-c2-shuffle">Shuffle</span>
+          </button>
+          <button type="button" class="secondary-btn" id="btn-c2-deselect" disabled>
+            <span id="ui-c2-deselect">Deselect</span>
+          </button>
+          <button type="button" class="primary-btn" id="btn-c2-submit" disabled>
+            <span id="ui-c2-submit">Submit</span>
+          </button>
+        </div>
+
+        <div id="c2-done-panel" class="summary-panel hidden">
+          <div class="status-badge" id="c2-done-badge"></div>
+          <h2 class="summary-title" id="c2-done-title"></h2>
+          <div class="countdown-box">
+            <span class="countdown-label" id="ui-c2-next-label">Next puzzle in</span>
+            <span class="countdown-time" id="c2-countdown">--:--:--</span>
+          </div>
+          <div class="share-box">
+            <pre class="share-preview share-squares" id="c2-share-preview"></pre>
+            <button type="button" class="primary-btn" id="btn-c2-share">
+              <span id="ui-c2-share-btn">Copy Share Card</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Local Test Tools Footer (collapsed by default) -->
+    <footer class="test-footer">
+      <details class="test-drawer">
+        <summary id="ui-test-summary">Local Test Tools</summary>
+        <div class="test-drawer-body">
+          <p class="test-note" id="ui-test-note">For local testing only. Daily progression normally unlocks at local midnight.</p>
+
+          <div class="test-group">
+            <strong id="ui-test-c1-title">Survive Humanity (Concept 1)</strong>
+            <div class="test-row">
+              <button type="button" class="test-btn" id="test-unlock-day">Unlock Next Day</button>
+              <button type="button" class="test-btn" id="test-reset-c1">Reset Run</button>
+            </div>
+            <div class="test-row">
+              <label for="test-jump-select" id="ui-test-jump-label">Jump to Chapter:</label>
+              <select id="test-jump-select" class="test-select"></select>
+              <button type="button" class="test-btn" id="test-jump-btn">Go</button>
+            </div>
+          </div>
+
+          <div class="test-group">
+            <strong id="ui-test-c2-title">Sort the Ages (Concept 2)</strong>
+            <div class="test-row">
+              <button type="button" class="test-btn" id="test-reset-c2">Reset Today's Board</button>
+              <button type="button" class="test-btn" id="test-next-date">Next Test Date (+1d)</button>
+              <button type="button" class="test-btn" id="test-reset-date">Reset Date</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
