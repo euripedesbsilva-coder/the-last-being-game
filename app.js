@@ -125,11 +125,11 @@
       testResetC2: "Reiniciar Tabuleiro",
       testNextDate: "Próxima Data de Teste (+1d)",
       testResetDate: "Redefinir Data",
-      shareC1Title: "The Last Being — Survive Humanity",
+      shareC1Title: "O Último Ser — Sobreviver à Humanidade",
       shareC1Day: (d, streak) => `Dia ${d} / 45 | 🔥 Sequência: ${streak}`,
       shareC1Extinct: (d, streak) => `Extinção — Dia ${d} / 45 | 🔥 Sequência: ${streak}`,
       shareC1Done: (streak) => `45 / 45 Dias | 🔥 Sequência: ${streak}`,
-      shareC2Title: "The Last Being — Sort the Ages",
+      shareC2Title: "O Último Ser — Ordenar as Eras",
       shareC2Meta: (date, solved, streak) =>
         `${date} | ${solved}/4 | 🔥 Sequência: ${streak}`,
     },
